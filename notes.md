@@ -73,7 +73,29 @@ The X↔y pairing from the PyTorch course is exactly what attackers target.
 
 One line: **data poisoning is "garbage in, garbage out" done on purpose — and the X↔y
 integrity from the course is the thing being attacked.**
+Validating inputs (training vs inference)
 
+Two different regimes: check a huge pile once, vs. check one thing fast a million times.
+
+Training (big data) — automate as a pipeline gate, fail fast. You validate the dataset's properties, not each row by eye:
+
+Schema: types correct, values in range, labels only from the valid set, no unexpected nulls. Tools: Pandera, Great Expectations, TensorFlow Data Validation (TFDV), Pydantic.
+Distribution: label balance / feature distributions look right; sudden shifts can signal poisoning or a broken pipeline.
+Dedup & anomaly: drop duplicates, flag outliers or odd clusters (possible backdoors).
+Provenance: checksums/signatures so the set wasn't tampered with upstream.
+Spot-sampling: inspect a random few hundred rows for what can't be auto-checked.
+Run once per dataset version; block training if a check fails.
+
+Inference (live, per request) — cheap, fast, defensive on every input:
+
+Structural: shape, type, size, range — reject or clamp anything off (Pydantic / asserts).
+Size & rate limits: cap input length and request rate (also OWASP LLM06 defense).
+Normalize/sanitize: canonicalize encoding and characters first — this is the input-fidelity finding turned into a defense (curly quotes, odd Unicode, homoglyphs get normalized).
+Input guardrails (LLMs): a fast classifier screens for prompt injection / PII before the main model sees it.
+Out-of-distribution detection: flag inputs unlike training data.
+Log & monitor: can't deep-check live, so log requests and watch for drift/anomalies offline.
+
+Mental split: training = batch, thorough, once per dataset (afford expensive checks); inference = per-request, cheap, real-time (lightweight checks + guardrails), push heavy analysis to monitoring.
 ## Resources
 - OWASP GenAI — https://genai.owasp.org/ (LLM Top 10, Agentic Top 10, red teaming guide)
 - MITRE ATLAS — https://atlas.mitre.org/

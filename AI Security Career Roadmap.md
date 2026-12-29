@@ -20,13 +20,24 @@ Adjacent lane that fits my SIEM background: AI-powered SOC / detection engineeri
 - [x] Python basics, C
 
 ## Phase 1 — Python stack (near-term)
-- [ ] **NumPy** — arrays, shapes, broadcasting (NumPy docs / freeCodeCamp / Kaggle)
-- [ ] **pandas** — data handling (Kaggle Pandas micro-course)
+- [ ] **NumPy** — arrays, shapes, broadcasting, indexing
+      - ⭐ Official docs: "NumPy: the absolute basics for beginners"
+      - freeCodeCamp NumPy full course (YouTube); W3Schools NumPy (interactive)
+- [ ] **pandas** — loading/filtering/grouping tabular data
+      - ⭐ Kaggle "Pandas" micro-course (free, in-browser exercises)
+      - Official "10 minutes to pandas"; freeCodeCamp "Data Analysis with Python"
 - [ ] **requests + JSON / APIs** — call LLM endpoints, send payloads, parse responses
       → the unlock for building and testing real guardrails
+      - ⭐ Real Python: "Python's requests library"
+      - `requests` docs → Quickstart; Python `json` module docs
+      - Practice on: JSONPlaceholder, httpbin.org; explore with Postman
+      - Then: an LLM API quickstart (OpenAI or Anthropic docs)
 - [ ] Core fluency as needed: classes/OOP, error handling, venv+pip, argparse
       (free: *Automate the Boring Stuff with Python*)
 - [ ] Later: regex, pytest (→ evals), Pydantic (validation)
+
+  Flow: NumPy basics → Kaggle Pandas → Real Python requests (practice on JSONPlaceholder)
+  → LLM API quickstart. Stop at "I can send a request and parse the JSON back."
 
 ## Phase 2 — AI security core skills
 - [x] OWASP LLM Top 10 (LLM01, LLM02 + core concepts)

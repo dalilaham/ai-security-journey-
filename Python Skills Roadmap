@@ -1,0 +1,36 @@
+# Python Skills Roadmap
+
+Python skills for the AI-security journey, in priority order. Tick them off as you go.
+Rule: learn the near-term three, then pick up the rest **when a project needs them** — don't
+front-load everything.
+
+## Near-term (unlocks AI-security work)
+- [ ] **NumPy** — arrays, shapes, indexing/slicing, **broadcasting**.
+  - Why: tensors are NumPy arrays with gradients; broadcasting is behind the `(N,1)` vs `(N,)` shape bugs.
+  - Free: NumPy docs "the absolute basics for beginners"; freeCodeCamp NumPy video; W3Schools; Kaggle.
+- [ ] **pandas** — load/manipulate datasets, CSVs, logs.
+  - Why: every data and results-analysis task.
+  - Free: Kaggle "Pandas" micro-course.
+- [ ] **requests + JSON / APIs** — call an endpoint, send a payload, parse the response.
+  - Why: THE one that turns manual CTF testing into **scripted, automated** attacks on real LLM APIs.
+  - Free: Real Python requests tutorial; the `requests` and `json` docs.
+
+## Core Python fluency (shore up alongside)
+- [ ] **Classes / OOP** — you already use them (`nn.Module`); write your own.
+- [ ] **Functions, comprehensions, error handling (try/except).**
+- [ ] **Virtual environments + pip** — isolate project dependencies.
+- [ ] **File handling + `argparse`** — build small command-line tools.
+- Free (covers most of this): *Automate the Boring Stuff with Python* (free online book).
+
+## Soon after
+- [ ] **Regex** — pattern matching for filters, parsing outputs, detection.
+- [ ] **pytest** — testing basics; same muscle as writing **evals** later (Inspect).
+- [ ] **Pydantic** — input validation (schema/shape/range checks).
+
+## Later / as needed
+- [ ] **async / concurrency** — hitting endpoints at scale.
+- [ ] **logging & monitoring** — for pipelines and eval runs.
+
+## Sequencing
+NumPy → pandas → requests/APIs first. Those three directly enable AI-security work
+(handle data, hit model endpoints, automate testing). Everything else is just-in-time.
